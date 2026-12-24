@@ -39,9 +39,9 @@ Self-authored side projects — real code with tests, metrics, and design docs. 
 
 | Project | What it demonstrates | Stack |
 |---|---|---|
-| **wal-kv-store** _(private)_ | Durable key-value store: write-ahead log → crash recovery → compaction → **Raft replication** (3-node), with fault-injection crash tests + a design doc | Go · hashicorp/raft |
+| **[wal-kv-store](https://github.com/Garv2003/wal-kv-store)** | Crash-safe key-value store: write-ahead log → crash recovery → compaction, with fault-injection tests + a design doc; separate cluster mode replicated with **Raft** | Go · hashicorp/raft |
 | **[code-execution-engine](https://github.com/Garv2003/code-execution-engine)** | Runs untrusted code in hardened Docker sandboxes (drop-caps · no network · PID/mem limits), Redis job queue + worker pool, SSE result streaming, Prometheus metrics + threat model | Go · Docker · Redis |
-| **distributed-rate-limiter** _(private)_ | Pluggable strategies (token-bucket / sliding-window / Redis+Lua for cross-instance limits), HTTP + gRPC APIs, Prometheus, Docker Compose | Go · Redis · gRPC |
+| **[distributed-rate-limiter](https://github.com/Garv2003/distributed-rate-limiter)** | Token-bucket, fixed-window and sliding-window strategies, plus Redis + Lua for one limit shared by every server; HTTP + gRPC APIs, Prometheus, Docker Compose | Go · Redis · gRPC |
 | **payments-ledger** _(private, in progress)_ | Double-entry accounting core: balanced postings, idempotent transfers + outbox relay, on an in-memory store; Postgres is next | Go |
 | **cdc-pipeline** _(private)_ | Change-data-capture: DB change stream → Kafka → idempotent sink, with a dead-letter path + replication-lag metrics | Go · Mongo · Kafka |
 
