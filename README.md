@@ -42,7 +42,7 @@ Self-authored side projects — real code with tests, metrics, and design docs. 
 | **wal-kv-store** _(private)_ | Durable key-value store: write-ahead log → crash recovery → compaction → **Raft replication** (3-node), with fault-injection crash tests + a design doc | Go · hashicorp/raft |
 | **[code-execution-engine](https://github.com/Garv2003/code-execution-engine)** | Runs untrusted code in hardened Docker sandboxes (drop-caps · no network · PID/mem limits), Redis job queue + worker pool, SSE result streaming, Prometheus metrics + threat model | Go · Docker · Redis |
 | **distributed-rate-limiter** _(private)_ | Pluggable strategies (token-bucket / sliding-window / Redis+Lua for cross-instance limits), HTTP + gRPC APIs, Prometheus, Docker Compose | Go · Redis · gRPC |
-| **payments-ledger** _(private)_ | Double-entry accounting service: idempotent transfers + transactional outbox — no double-spend, no dual-write races | Go · Postgres |
+| **payments-ledger** _(private, in progress)_ | Double-entry accounting core: balanced postings, idempotent transfers + outbox relay, on an in-memory store; Postgres is next | Go |
 | **cdc-pipeline** _(private)_ | Change-data-capture: DB change stream → Kafka → idempotent sink, with a dead-letter path + replication-lag metrics | Go · Mongo · Kafka |
 
 **AI infrastructure & products**
@@ -50,10 +50,10 @@ Self-authored side projects — real code with tests, metrics, and design docs. 
 | Project | What it demonstrates | Stack |
 |---|---|---|
 | **[llm-gateway](https://github.com/Garv2003/llm-gateway)** | OpenAI-compatible gateway that routes each request to the cheapest capable model + a semantic response cache + per-key rate limiting + cost metrics | Go · Redis |
-| **vidbite** _(private)_ | AI YouTube-video summarizer — full-stack, JWT auth, Dockerized and deploy-ready | React · Flask · Gemini |
+| **vidbite** _(private)_ | Turns YouTube videos into timestamped notes, with cited Q&A and flashcards; background job queue + Expo mobile app | FastAPI · Postgres · Redis · Expo |
 | **[livepolls](https://github.com/Garv2003/livepolls)** | Real-time audience polling with a live word cloud (Slido-style) over WebSockets | socket.io · Redis pub/sub |
 
-**Also:** [go-load-balancer](https://github.com/Garv2003/go-load-balancer) (HTTP LB · health checks · hot config reload via fsnotify) · EnvBox _(private)_ (env manager with client-side AES-GCM encryption) · [ssh-server](https://github.com/Garv2003/ssh-server) · [go-cli-tool](https://github.com/Garv2003/go-cli-tool)
+**Also:** [go-load-balancer](https://github.com/Garv2003/go-load-balancer) (HTTP LB · health checks · hot config reload via fsnotify) · Kura _(private)_ (zero-knowledge vault for `.env` files, API keys and signing keys, encrypted in the browser) · [ssh-server](https://github.com/Garv2003/ssh-server) · [go-cli-tool](https://github.com/Garv2003/go-cli-tool)
 
 ## 🧰 Tech
 
